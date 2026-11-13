@@ -34,7 +34,12 @@ export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$PATH"
 
 command -v fnm &>/dev/null && eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
 
-eval "$(zoxide init --cmd cd zsh)"
+# Claude Code's shell expects builtin cd; zoxide's override breaks its cwd tracking.
+if [[ -z $CLAUDECODE ]]; then
+  eval "$(zoxide init --cmd cd zsh)"
+else
+  eval "$(zoxide init zsh)"
+fi
 
 [[ -f ~/.vite-plus/env ]] && source ~/.vite-plus/env
 
