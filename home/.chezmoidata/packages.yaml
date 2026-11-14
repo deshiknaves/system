@@ -35,6 +35,7 @@ packages:
       - stylua
       - tmux
       - tree-sitter-cli
+      - typescript-language-server
       - uv
       - wget
       - yazi
