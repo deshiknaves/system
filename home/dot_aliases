@@ -5,3 +5,13 @@ alias devel="cd ~/Developer"
 alias cat=bat
 alias vim=nvim
 alias ls="eza --color=auto --long --git --no-filesize --icons --no-time --no-user --no-permissions"
+if [[ "$OSTYPE" == darwin* ]]; then
+  # Karabiner's root daemon sometimes fails to re-grab keyboards after wake;
+  # restarting the app alone doesn't reset it.
+  karabiner-restart() {
+    sudo launchctl kickstart -k system/org.pqrs.service.daemon.Karabiner-Core-Service-v3 || return
+
+    sleep 3
+    grep grabbed /var/log/karabiner/core_service.log | tail -3
+  }
+fi
