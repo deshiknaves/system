@@ -4,10 +4,9 @@ return {
   init = function()
     vim.o.timeout = true
     vim.o.timeoutlen = 500
-
-    local which_key = require("which-key")
-
-    which_key.add({
+  end,
+  opts = {
+    spec = {
       { "<leader>a", group = "[A]I" },
       { "<leader>c", group = "[C]ode" },
       { "<leader>d", group = "[D]ebug" },
@@ -26,11 +25,6 @@ return {
       { "<leader>w", group = "[W]indow" },
       { "<leader>x", group = "[X] Trouble" },
       { "<leader>y", group = "[Y]ank" },
-    })
-  end,
-  opts = {
-    -- your configuration comes here
-    -- or leave it empty to use the default settings
-    -- refer to the configuration section below
+    },
   },
 }

@@ -5,7 +5,7 @@ return {
     lazy = false,
     build = ":TSUpdate",
     dependencies = {
-      "windwp/nvim-ts-autotag",
+      { "windwp/nvim-ts-autotag", opts = {} },
     },
     config = function()
       require("nvim-treesitter").install({

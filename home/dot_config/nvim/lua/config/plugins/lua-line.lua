@@ -14,6 +14,7 @@ return {
       fg = "#c8d3f5",
       bg = "#222436",
       inactive_bg = "#2c3043",
+      semilightgray = "#828bb8",
     }
 
     local my_lualine_theme = {
