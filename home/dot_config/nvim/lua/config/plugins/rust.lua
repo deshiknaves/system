@@ -3,11 +3,10 @@ return {
     "mrcjkb/rustaceanvim",
     version = "^6",
     lazy = false,
-    ft = { "rust" },
     config = function()
       vim.g.rustaceanvim = {
         tools = {
-          hover_actions = { auto_focus = true },
+          float_win_config = { auto_focus = true },
         },
         server = {
           on_attach = function(_, bufnr)

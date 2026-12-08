@@ -14,8 +14,7 @@ return {
       -- ever captures real file buffers/layout.
       pre_save_cmds = { "NvimTreeClose" },
       session_lens = {
-        load_on_setup = true,
-        theme_conf = { border = true },
+        picker_opts = { border = true },
         previewer = false,
       },
     })
