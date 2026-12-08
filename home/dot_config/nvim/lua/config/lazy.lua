@@ -28,7 +28,13 @@ require("lazy").setup({
   spec = {
     {
       "folke/tokyonight.nvim",
-      config = function()
+      opts = {
+        on_highlights = function(hl)
+          hl.DiagnosticUnnecessary = {}
+        end,
+      },
+      config = function(_, opts)
+        require("tokyonight").setup(opts)
         vim.cmd.colorscheme("tokyonight")
       end,
       priority = 1000,
