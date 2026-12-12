@@ -78,12 +78,6 @@ return {
       keymap.set("n", "<leader>cl", builtin.filetypes, { desc = "[C]ode [L]anguage" })
       keymap.set("n", "<leader>f.", builtin.oldfiles, { desc = '[F]ind Recent Files ("." for repeat)' })
       keymap.set("n", "<leader><leader>", builtin.buffers, { desc = "[ ] Find existing buffers" })
-      keymap.set(
-        "n",
-        "<space>fc",
-        require("telescope.builtin").grep_string,
-        { desc = "Find string under cursor in cwd" }
-      )
       keymap.set("n", "<space>ft", "<cmd>TodoTelescope<cr>", { desc = "Find todos" })
 
       keymap.set("n", "<space>fn", function()

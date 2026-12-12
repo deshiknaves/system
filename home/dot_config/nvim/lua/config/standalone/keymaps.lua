@@ -1,7 +1,7 @@
 local keymap = vim.keymap
 
 -- Execute
-keymap.set("n", "<space><space>x", "<cmd>source %<CR>", { desc = "Source current file" })
+keymap.set("n", "<leader>xs", "<cmd>source %<CR>", { desc = "Source current file" })
 keymap.set("n", "<space>xc", ":.lua<CR>", { desc = "Execute current line" })
 keymap.set("v", "<space>xc", ":.lua<CR>", { desc = "Execute selected lines" })
 
@@ -35,9 +35,6 @@ end
 keymap.set("n", "<leader>yp", yank_path(""), { desc = "Yank relative file path" })
 keymap.set("n", "<leader>yP", yank_path(":p"), { desc = "Yank absolute file path" })
 keymap.set("n", "<leader>yn", yank_path(":t"), { desc = "Yank file name" })
-
--- Highlights
-keymap.set("n", "<leader>nh", "<cmd>noh<CR>", { desc = "Clear highlights" })
 
 -- Increment and decrement numbers
 keymap.set("n", "<leader>+", "<C-a>", { desc = "Increment number" })
