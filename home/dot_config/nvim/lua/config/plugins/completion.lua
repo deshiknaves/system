@@ -6,6 +6,16 @@ return {
     end,
     config = function()
       vim.keymap.set("i", "<Tab>", 'copilot#Accept("\\<Tab>")', { expr = true, replace_keycodes = false })
+
+      vim.keymap.set("n", "<leader>at", function()
+        if vim.g.copilot_enabled == 0 then
+          vim.cmd("Copilot enable")
+          vim.notify("Copilot enabled")
+        else
+          vim.cmd("Copilot disable")
+          vim.notify("Copilot disabled")
+        end
+      end, { desc = "[A]I Copilot [T]oggle" })
     end,
   },
   {

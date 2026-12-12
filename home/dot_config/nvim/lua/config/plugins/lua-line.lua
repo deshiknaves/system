@@ -17,6 +17,12 @@ return {
       semilightgray = "#828bb8",
     }
 
+    --- True when Copilot is enabled for the current buffer.
+    local function copilot_enabled()
+      local ok, enabled = pcall(vim.fn["copilot#Enabled"])
+      return ok and enabled == 1
+    end
+
     local my_lualine_theme = {
       normal = {
         a = { bg = colors.blue, fg = colors.bg, gui = "bold" },
@@ -70,6 +76,14 @@ return {
             lazy_status.updates,
             cond = lazy_status.has_updates,
             color = { fg = "#ff966c" },
+          },
+          {
+            function()
+              return copilot_enabled() and "\u{f4b8} " or "\u{f4b9} "
+            end,
+            color = function()
+              return { fg = copilot_enabled() and colors.green or colors.semilightgray }
+            end,
           },
           { "encoding" },
           { "fileformat" },
